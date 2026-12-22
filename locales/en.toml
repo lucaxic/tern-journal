@@ -1,0 +1,100 @@
+[manifest]
+name = "Journal"
+description = "Write and browse daily notes in local Markdown files."
+
+[manifest.blocks.stream]
+title = "Journal"
+
+[rel]
+today = "Today"
+
+[wday]
+d1 = "Sun"
+d2 = "Mon"
+d3 = "Tue"
+d4 = "Wed"
+d5 = "Thu"
+d6 = "Fri"
+d7 = "Sat"
+
+[cal]
+month_title = "{month_name} {year}"
+m1 = "January"
+m2 = "February"
+m3 = "March"
+m4 = "April"
+m5 = "May"
+m6 = "June"
+m7 = "July"
+m8 = "August"
+m9 = "September"
+m10 = "October"
+m11 = "November"
+m12 = "December"
+w1 = "M"
+w2 = "T"
+w3 = "W"
+w4 = "T"
+w5 = "F"
+w6 = "S"
+w7 = "S"
+hide = "Hide calendar"
+show = "Show calendar"
+prev_month = "Previous month"
+next_month = "Next month"
+go_today = "Go to today ({date})"
+settings = "Journal Settings"
+day_open_todos = "{date} · {count, plural, one {# open TODO} other {# open TODOs}}"
+
+[todo]
+title = "TODO"
+
+[card]
+editing = "Editing"
+unsaved = "Unsaved changes"
+retry = "Retry"
+read_failed = "Unable to read file"
+conflict = "File changed on disk"
+overwrite = "Overwrite"
+saved_at = "Saved {time}"
+uncreated = "Not created"
+open_file = "Open file"
+delete_file = "Delete entry"
+delete_confirm = "Delete?"
+delete_confirm_hint = "Click again to delete this entry"
+doc_label = "{date} Journal"
+
+[stream]
+load_more = "Load older entries ({count} remaining)"
+
+[empty]
+title = "Journal folder not configured"
+text = "Choose a local folder to start your Markdown journal stream (supports YYYY-MM-DD, YYYY/MM-DD, etc.)."
+open_settings = "Open Settings"
+
+[prefs]
+title = "Journal"
+page = "Journal Settings"
+dir_label = "Journal folder"
+dir_count = "{count, plural, one {# entry found} other {# entries found}}"
+dir_warning = "Folder not configured"
+dir_placeholder = "e.g. ~/Notes/Journal or D:\\Journal"
+format_label = "Date format"
+format_hint = "Tokens: YYYY, YY, MM, M, DD, D and / subfolders"
+
+[toast]
+read_failed = "Cannot read journal: {date}"
+conflict = "Journal changed on disk. No changes written: {date}"
+mkdir_failed = "Failed to create journal folder"
+save_failed = "Failed to save journal: {date}"
+delete_failed = "Failed to delete journal: {date}"
+deleted = "Deleted journal: {date}"
+entry_not_created = "This journal entry has not been created yet"
+open_failed = "Unable to open Journal"
+open_failed_hint = "Please check that the journal plugin is ready"
+
+[cmd]
+open_title = "Open Journal"
+open_desc = "Open or focus the Journal tab"
+settings_title = "Journal Settings"
+settings_desc = "Open the Journal settings drawer"

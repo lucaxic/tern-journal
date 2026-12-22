@@ -1,0 +1,548 @@
+.sf-main[data-surface="plugin.journal.stream"] {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+[data-role="plugin.journal.root"] {
+	flex: 1 1 0;
+	min-height: 0;
+	height: 100%;
+	padding: 12px 16px;
+	overflow: hidden;
+}
+
+[data-role="plugin.journal.body"] {
+	flex: 1 1 0;
+	min-height: 0;
+	height: 100%;
+	align-items: stretch;
+	overflow: hidden;
+}
+
+.sf-col[data-role="plugin.journal.stream"] {
+	flex: 1 1 0;
+	min-height: 0;
+	height: 100%;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	padding-bottom: 16px;
+}
+
+/* Preview container: native File-Block prose typography (14px/1.6) + double-click to edit */
+.sf-card[data-role="plugin.journal.day"] .jprev-area {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	width: 100%;
+	min-height: 56px;
+	cursor: text;
+	font: 400 14px/1.6 var(--sans);
+	letter-spacing: -0.003em;
+	color: var(--t1);
+}
+
+.jread-error {
+	color: var(--t3);
+	font: 400 14px/1.6 var(--sans);
+}
+
+.jprev-empty {
+	width: 100%;
+	min-height: 56px;
+	cursor: text;
+	user-select: none;
+}
+
+/* Match Tern native Markdown file editor heading scale instead of chat-annotated `#` prefixes */
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md :is(h1, h2, h3, h4)::before {
+	content: none;
+}
+
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md h1 {
+	font-size: 22px;
+	line-height: 1.3;
+	font-weight: 600;
+	margin: 12px 0 6px;
+}
+
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md h2 {
+	font-size: 18px;
+	line-height: 1.35;
+	font-weight: 600;
+	margin: 10px 0 5px;
+}
+
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md h3 {
+	font-size: 15.5px;
+	line-height: 1.4;
+	font-weight: 600;
+	margin: 8px 0 4px;
+}
+
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md h4 {
+	font-size: 14px;
+	line-height: 1.45;
+	font-weight: 600;
+	margin: 6px 0 3px;
+}
+
+.sf-card[data-role="plugin.journal.day"] .jprev-area .sf-md .md > :first-child {
+	margin-top: 0;
+}
+
+/* Interactive single-click task rows matching Tern's native `.cb` look */
+.jprev-task {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	min-height: 22px;
+}
+
+.jprev-task.ind-1 { padding-left: 20px; }
+.jprev-task.ind-2 { padding-left: 40px; }
+.jprev-task.ind-3 { padding-left: 60px; }
+.jprev-task.ind-4 { padding-left: 80px; }
+.jprev-task.ind-5 { padding-left: 100px; }
+.jprev-task.ind-6 { padding-left: 120px; }
+
+.jprev-cb {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin-top: 3px;
+	border-radius: 4.5px;
+	box-shadow: inset 0 0 0 1.5px var(--l3);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: transparent;
+	transition: background 100ms ease, box-shadow 100ms ease, color 100ms ease;
+}
+
+.jprev-cb:hover {
+	box-shadow: inset 0 0 0 1.5px var(--accent);
+	background: var(--fill-2);
+}
+
+.jprev-cb.on {
+	background: var(--accent-fill, var(--accent));
+	box-shadow: none;
+	color: var(--accent-ink, #fff);
+}
+
+.jprev-cb .sf-icon,
+.jprev-cb .sf-icon .ico {
+	width: 11px;
+	height: 11px;
+}
+
+.jprev-task-body {
+	flex: 1;
+	min-width: 0;
+	cursor: text;
+}
+
+.jprev-task-body .sf-md .md p {
+	margin: 0;
+}
+
+.jprev-task.done .jprev-task-body,
+.jprev-task.done .jprev-task-body .sf-md .md {
+	color: var(--t3);
+	text-decoration: line-through;
+}
+
+/* Source Markdown editor (`editor` node) when double-clicked */
+.sf-card[data-role="plugin.journal.day"] .sf-editor[data-role="plugin.journal.editor"] {
+	min-height: 72px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: var(--fill-1);
+	box-shadow: inset 0 0 0 1px var(--l2);
+}
+
+/* Active editor ring & block cursor stay visible even when TSP IME focus is detached in NORMAL/VISUAL mode */
+.sf-card[data-role="plugin.journal.day"] .sf-editor[data-role="plugin.journal.editor"].focused,
+.sf-card[data-role="plugin.journal.day"] .sf-editor[data-role="plugin.journal.editor"][data-mode] {
+	box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* Vim cursor shapes: solid block cursor in NORMAL / VISUAL, blinking 2px beam in INSERT */
+.sf-card[data-role="plugin.journal.day"] .sf-editor[data-role="plugin.journal.editor"][data-mode]:not([data-mode="insert"]) {
+	cursor: default;
+}
+
+.sf-card[data-role="plugin.journal.day"] .sf-editor[data-role="plugin.journal.editor"][data-mode]:not([data-mode="insert"]) .sf-caret {
+	width: var(--sf-cw, 0.6em);
+	border-radius: 2px;
+	opacity: 0.52;
+	animation: none;
+}
+
+.sf-col[data-role="plugin.journal.sidebar"] {
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.sf-card[data-role="plugin.journal.todocard"] {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.sf-card[data-role="plugin.journal.todocard"] > .sf-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+/* Custom Calendar */
+.jcal {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	user-select: none;
+	width: 238px;
+}
+
+.jcal-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 2px 4px;
+}
+
+.jcal-head-l {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.jcal-title {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--t1);
+	letter-spacing: -0.01em;
+}
+
+.jcal-nav {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.jcal-icon-btn {
+	border: none;
+	background: transparent;
+	color: var(--t3);
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 14px;
+	line-height: 1;
+	padding: 0;
+	transition: background 120ms ease, color 120ms ease;
+}
+
+.jcal-icon-btn:hover {
+	background: var(--fill-2);
+	color: var(--t1);
+}
+
+.jcal-icon-btn .sf-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 13px;
+	height: 13px;
+}
+
+.jcal-icon-btn .sf-icon .ico {
+	width: 13px;
+	height: 13px;
+}
+
+.jcal-prev .sf-icon {
+	transform: scaleX(-1);
+}
+
+.jcal-hide,
+.jcal-cfg-btn {
+	color: var(--t4);
+}
+
+.jcal-cfg-btn.on {
+	color: var(--accent);
+	background: var(--fill-2);
+}
+
+.jcal-today-dot {
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: currentColor;
+	display: block;
+}
+
+.jcal-today-btn:not(.is-today) {
+	color: var(--accent);
+}
+
+.jcal-wds,
+.jcal-days {
+	display: grid;
+	grid-template-columns: repeat(7, 34px);
+	justify-items: center;
+	align-items: center;
+}
+
+.jcal-wd {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--t3);
+	height: 22px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.jcal-wd.wkend {
+	color: var(--t4);
+}
+
+.jcal-day {
+	border: none;
+	background: transparent;
+	position: relative;
+	width: 30px;
+	height: 30px;
+	margin: 1px 0;
+	border-radius: 999px;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	color: var(--t1);
+	font-size: 12.5px;
+	font-variant-numeric: tabular-nums;
+	padding: 0;
+	transition: background 100ms ease, color 100ms ease;
+}
+
+.jcal-day:hover {
+	background: var(--fill-2);
+}
+
+.jcal-day.wkend {
+	color: var(--t3);
+}
+
+/* Non-current month days in muted/light tone */
+.jcal-day.outside {
+	color: var(--t4);
+	opacity: 0.48;
+}
+
+.jcal-day.outside:hover {
+	opacity: 0.85;
+}
+
+/* Days containing open TODOs (- [ ]): red coloring */
+.jcal-day.has-todo:not(.sel) {
+	color: var(--bad);
+	background: var(--bad-tint, transparent);
+	font-weight: 600;
+}
+
+.jcal-day.has-todo:not(.sel):hover {
+	background: var(--fill-2);
+}
+
+/* Ring today when another day is selected (turns red if today also has open TODOs) */
+.jcal-day.today:not(.sel) {
+	box-shadow: inset 0 0 0 1.5px var(--accent);
+	color: var(--accent);
+	font-weight: 600;
+	opacity: 1;
+}
+
+.jcal-day.today.has-todo:not(.sel) {
+	box-shadow: inset 0 0 0 1.5px var(--bad);
+	color: var(--bad);
+}
+
+/* Selected day disc (red fill when selected day has open TODOs) */
+.jcal-day.sel {
+	background: var(--accent-fill, var(--accent));
+	color: var(--accent-ink, #fff);
+	font-weight: 600;
+	opacity: 1;
+}
+
+.jcal-day.sel:hover {
+	background: var(--accent-fill, var(--accent));
+}
+
+.jcal-day.sel.has-todo {
+	background: var(--bad-fill, var(--bad));
+	color: #fff;
+}
+
+.jcal-day.sel.has-todo:hover {
+	background: var(--bad-fill, var(--bad));
+}
+
+.jcal-n {
+	line-height: 1;
+}
+
+.jcal-dot {
+	position: absolute;
+	bottom: 3px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.jcal-dot.todo {
+	background: var(--bad);
+}
+
+.jcal-day.sel .jcal-dot {
+	background: currentColor;
+}
+
+/* Open TODOs list below Calendar: fills remaining sidebar height and scrolls internally on overflow */
+.jtodo {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 238px;
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.jtodo-head {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 2px;
+}
+
+.jtodo-title {
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--t2);
+}
+
+.jtodo-count {
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--bad);
+	background: var(--bad-tint, var(--fill-2));
+	padding: 1px 6px;
+	border-radius: 999px;
+}
+
+.jtodo-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1 1 0;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+}
+
+.jtodo-group {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.jtodo-date {
+	padding: 0 2px;
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--bad);
+	cursor: pointer;
+	align-self: flex-start;
+}
+
+.jtodo-date:hover {
+	text-decoration: underline;
+}
+
+.jtodo-items {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.jtodo-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 7px;
+	padding: 3px 2px;
+	border-radius: 6px;
+	transition: background 100ms ease;
+}
+
+.jtodo-row:hover {
+	background: var(--fill-2);
+}
+
+.jtodo-cb {
+	width: 14px;
+	height: 18px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.jtodo-box {
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
+	border: 1.5px solid var(--t4);
+	box-sizing: border-box;
+	display: block;
+	transition: border-color 100ms ease, background 100ms ease;
+}
+
+.jtodo-cb:hover .jtodo-box {
+	border-color: var(--accent);
+	background: var(--fill-2);
+}
+
+.jtodo-lbl {
+	display: block;
+	min-width: 0;
+	text-align: left;
+	font-size: 12.5px;
+	line-height: 18px;
+	color: var(--t1);
+	cursor: pointer;
+	word-break: break-word;
+	flex: 1;
+}
+
+.jtodo-lbl:hover {
+	color: var(--accent);
+}

@@ -1,0 +1,100 @@
+[manifest]
+name = "Journal"
+description = "用本地 Markdown 文件记录和浏览每日日记。"
+
+[manifest.blocks.stream]
+title = "Journal"
+
+[rel]
+today = "今天"
+
+[wday]
+d1 = "周日"
+d2 = "周一"
+d3 = "周二"
+d4 = "周三"
+d5 = "周四"
+d6 = "周五"
+d7 = "周六"
+
+[cal]
+month_title = "{year}年 {month}月"
+m1 = "1月"
+m2 = "2月"
+m3 = "3月"
+m4 = "4月"
+m5 = "5月"
+m6 = "6月"
+m7 = "7月"
+m8 = "8月"
+m9 = "9月"
+m10 = "10月"
+m11 = "11月"
+m12 = "12月"
+w1 = "一"
+w2 = "二"
+w3 = "三"
+w4 = "四"
+w5 = "五"
+w6 = "六"
+w7 = "日"
+hide = "隐藏日历"
+show = "显示日历"
+prev_month = "上个月"
+next_month = "下个月"
+go_today = "定位到今天 ({date})"
+settings = "Journal 设置"
+day_open_todos = "{date} · {count} 项未完成 TODO"
+
+[todo]
+title = "待办"
+
+[card]
+editing = "编辑中"
+unsaved = "未保存"
+retry = "重试"
+read_failed = "无法读取文件"
+conflict = "文件已在外部修改"
+overwrite = "覆盖"
+saved_at = "已保存 {time}"
+uncreated = "尚未创建"
+open_file = "打开文件"
+delete_file = "删除日记"
+delete_confirm = "确认删除?"
+delete_confirm_hint = "再次点击以删除该日日记"
+doc_label = "{date} 日记"
+
+[stream]
+load_more = "加载更早的日记（剩余 {count} 篇）"
+
+[empty]
+title = "尚未配置日记目录"
+text = "设置一个本地文件夹即可开始使用 Journal（支持 YYYY-MM-DD、YYYY/MM-DD 等格式）。"
+open_settings = "打开设置"
+
+[prefs]
+title = "Journal"
+page = "日记设置"
+dir_label = "日记根目录"
+dir_count = "已识别 {count} 篇日记"
+dir_warning = "未配置日记目录"
+dir_placeholder = "例如 ~/Notes/日记 或 D:\\Journal"
+format_label = "日期格式"
+format_hint = "占位符: YYYY, YY, MM, M, DD, D 及 / 子目录"
+
+[toast]
+read_failed = "无法读取日记：{date}"
+conflict = "磁盘上的日记已变动，未覆盖：{date}"
+mkdir_failed = "创建日记目录失败"
+save_failed = "保存日记失败: {date}"
+delete_failed = "删除日记失败: {date}"
+deleted = "已删除日记: {date}"
+entry_not_created = "该日日记尚未创建"
+open_failed = "无法打开 Journal"
+open_failed_hint = "请确认 journal 插件已就绪"
+
+[cmd]
+open_title = "打开 Journal"
+open_desc = "打开或聚焦 Journal 日记流标签页"
+settings_title = "Journal 设置"
+settings_desc = "打开 Journal 设置抽屉（配置日记目录与日期格式）"

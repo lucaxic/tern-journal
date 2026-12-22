@@ -1,0 +1,16 @@
+schema = 1
+id = "journal"
+name = "Journal"
+version = "0.1.0"
+description = "Write and browse daily notes in local Markdown files."
+icon = "note"
+host = "src/host.luau"
+window = "src/window.luau"
+styles = ["src/journal.css"]
+locales = "locales"
+default_locale = "en"
+
+[[blocks]]
+id = "stream"
+title = "Journal"
+icon = "note"
